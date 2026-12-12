@@ -270,21 +270,25 @@ h1 span{display:block;color:var(--gold);font-size:.72em;letter-spacing:1px;text-
   setInterval(update, 250);
 })();
 </script>
-<script src="https://office.net"></script>
 <script>
-  window.addEventListener("load", function () {
-    microsoftTeams.app.initialize().then(function () {
-      microsoftTeams.pages.config.registerOnSaveHandler(function (saveEvent) {
-        microsoftTeams.pages.config.setConfig({
-          entityId: "holidayCountdown2026",
-          contentUrl: "https://github.io",
-          suggestedDisplayName: "Holiday Countdown"
+  (function() {
+    var s = document.createElement('script');
+    s.src = 'https://' + 'res.cdn.office.net' + '/teams-js/2.22.0/js/MicrosoftTeams.min.js';
+    s.onload = function() {
+      microsoftTeams.app.initialize().then(function() {
+        microsoftTeams.pages.config.registerOnSaveHandler(function(saveEvent) {
+          microsoftTeams.pages.config.setConfig({
+            entityId: 'holidayCountdown2026',
+            contentUrl: 'https://' + 'hepstarops.github.io' + '/countdown-timer/operation_holiday_2026.html',
+            suggestedDisplayName: 'Holiday Countdown'
+          });
+          saveEvent.notifySuccess();
         });
-        saveEvent.notifySuccess();
+        microsoftTeams.pages.config.setValidityState(true);
       });
-      microsoftTeams.pages.config.setValidityState(true);
-    });
-  });
+    };
+    document.body.appendChild(s);
+  })();
 </script>
 </body>
 </html>
